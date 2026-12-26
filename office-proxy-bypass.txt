@@ -1,0 +1,24 @@
+# Office Proxy Bypass List (Single Source of Truth)
+# Sites, domains, and networks listed here ALWAYS connect directly (skip office proxy).
+#
+# Shared by:
+#   1. agy() in ~/.zshrc     -> auto-translated to NO_PROXY / no_proxy (Go, curl, git, Python, MCP)
+#   2. office-proxy.sh       -> auto-translated to macOS system proxy bypass (Gemini, Chrome, Safari)
+#
+# Supported formats (one entry per line, '#' comments allowed):
+#   .example.com             domain + all subdomains (e.g. jenkins.example.com, git.example.com)
+#   *.example.com            same as .example.com (auto-normalized for Go/curl NO_PROXY)
+#   host.example.com         exact hostname
+#   https://host.example/    URL (scheme and path stripped automatically)
+#   192.0.2.20              exact IPv4 address
+#   10.0.0.0/8               IPv4 CIDR (auto-mapped to 10.* for macOS, kept as CIDR for NO_PROXY)
+#
+# Quick CLI management:
+#   ./office-proxy.sh bypass list
+#   ./office-proxy.sh bypass add https://internal.example.com/
+#   ./office-proxy.sh bypass remove internal.example.com
+
+# Add your own direct-access domains and networks here.
+# Examples (uncomment only if appropriate):
+# .example.com
+# 10.0.0.0/8

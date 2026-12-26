@@ -1,0 +1,5 @@
+# macOS Finder metadata
+.DS_Store
+
+# Local compiled menu bar bundle (rebuild with ./menubar/build.sh)
+OfficeProxyBar.app/

@@ -1,0 +1,314 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1620" viewBox="0 0 1560 1620" font-family="-apple-system,'Helvetica Neue',Arial,sans-serif">
+  <defs>
+    <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="aB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="aP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker>
+    <marker id="aA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
+  </defs>
+
+  <rect width="1560" height="1620" fill="#f8fafc"/>
+  <text x="40" y="44" font-size="26" font-weight="700" fill="#0f172a">agy &amp; Gemini — Network Access &amp; Control Topology</text>
+  <text x="40" y="70" font-size="14" fill="#64748b">Example proxy 192.0.2.10:1080 (configure before use) · OfficeProxyBar menu bar UI · office-proxy.sh · kill-switch watch.sh · updated 2026-12-21</text>
+
+  <!-- legend -->
+  <g font-size="12.5" fill="#334155">
+    <rect x="40" y="88" width="14" height="14" rx="3" fill="#dcfce7" stroke="#16a34a"/><text x="60" y="99">agy env-proxy (~/.zshrc)</text>
+    <rect x="242" y="88" width="14" height="14" rx="3" fill="#f3e8ff" stroke="#7c3aed"/><text x="262" y="99">OfficeProxyBar.app (menu bar)</text>
+    <rect x="484" y="88" width="14" height="14" rx="3" fill="#dbeafe" stroke="#2563eb"/><text x="504" y="99">system proxy (office-proxy.sh)</text>
+    <rect x="734" y="88" width="14" height="14" rx="3" fill="#fee2e2" stroke="#dc2626"/><text x="754" y="99">freeze / resume (watch.sh)</text>
+    <rect x="960" y="88" width="14" height="14" rx="3" fill="#f1f5f9" stroke="#64748b"/><text x="980" y="99">network / egress</text>
+    <line x1="1114" y1="95" x2="1148" y2="95" stroke="#64748b" stroke-width="2" marker-end="url(#aK)"/><text x="1156" y="99">solid = traffic / control</text>
+    <line x1="1322" y1="95" x2="1356" y2="95" stroke="#64748b" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#aK)"/><text x="1364" y="99">dashed = bypass / read</text>
+  </g>
+
+  <!-- ================= BAND 1: DATA & PROXY CONTROL PLANE ================= -->
+  <rect x="30" y="120" width="1500" height="524" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="148" font-size="15" font-weight="700" fill="#0f172a">DATA &amp; PROXY CONTROL PLANE — who routes through what, and who flips the switches</text>
+
+  <!-- Column 1: Apps -->
+  <g>
+    <rect x="56" y="172" width="230" height="88" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="70" y="194" font-size="14" font-weight="700" fill="#14532d">agy CLI</text>
+    <text x="70" y="212" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">~/.local/bin/agy  (Go)</text>
+    <text x="70" y="230" font-size="11.5" fill="#475569">reads env: net/http</text>
+    <text x="70" y="246" font-size="11.5" fill="#475569">ProxyFromEnvironment</text>
+
+    <rect x="56" y="276" width="230" height="66" rx="8" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.2"/>
+    <text x="70" y="298" font-size="14" font-weight="700" fill="#334155">Antigravity GUI</text>
+    <text x="70" y="316" font-size="11.5" fill="#64748b">freeze-scope only, no proxy env</text>
+    <text x="70" y="331" font-size="11.5" fill="#64748b">follows macOS system proxy</text>
+
+    <rect x="56" y="358" width="230" height="90" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="70" y="380" font-size="14" font-weight="700" fill="#1e3a8a">Gemini.app</text>
+    <text x="70" y="398" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">com.google.GeminiMacOS</text>
+    <text x="70" y="416" font-size="11.5" fill="#475569">Swift + CFNetwork: IGNORES</text>
+    <text x="70" y="432" font-size="11.5" fill="#b91c1c">HTTP_PROXY; uses system proxy</text>
+  </g>
+
+  <!-- Column 2: Control mechanisms -->
+  <g>
+    <rect x="344" y="168" width="408" height="126" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="358" y="190" font-size="13.5" font-weight="700" fill="#14532d">agy() wrapper — defined in ~/.zshrc</text>
+    <text x="358" y="210" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• reads office-proxy.conf + office-proxy-bypass.txt</text>
+    <text x="358" y="228" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• probe: nc -z &lt;host&gt; &lt;port&gt; (1s TCP)</text>
+    <text x="358" y="246" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• pass → HTTP_PROXY + HTTPS_PROXY + NO_PROXY/no_proxy</text>
+    <text x="358" y="264" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• NO_PROXY: user-configured direct-access entries</text>
+    <text x="358" y="282" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">  (examples shown; list is empty by default)</text>
+
+    <rect x="344" y="314" width="408" height="130" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="358" y="336" font-size="13.5" font-weight="700" fill="#1e3a8a">office-proxy.sh — on|off|auto|status|bypass|ping</text>
+    <text x="358" y="356" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• resolves service via -listnetworkserviceorder</text>
+    <text x="358" y="374" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• translates office-proxy-bypass.txt → macOS &amp; env</text>
+    <text x="358" y="392" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• off clears active + orphaned proxy on other NICs</text>
+    <text x="358" y="410" font-size="11.5" fill="#1e3a8a">• GLOBAL while ON (Gemini, Chrome, Safari, curl)</text>
+    <text x="358" y="428" font-size="11.5" fill="#b91c1c">• Go reads NO system proxy — agy keeps wrapper</text>
+
+    <rect x="344" y="476" width="408" height="126" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="358" y="498" font-size="13.5" font-weight="700" fill="#4c1d95">OfficeProxyBar.app — macOS Menu Bar (Swift/AppKit)</text>
+    <text x="358" y="518" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• LaunchAgent: com.example.office-proxy-bar</text>
+    <text x="358" y="536" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• SCDynamicStore push (Proxies/IPv4) + TCP probe</text>
+    <text x="358" y="554" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• toggle: sudo -n /usr/local/libexec/office-proxy.sh</text>
+    <text x="358" y="572" font-size="11.5" fill="#5b21b6">  (fallback: macOS admin prompt via osascript)</text>
+    <text x="358" y="590" font-size="11.5" fill="#5b21b6">• Top-right: ON / ON! / OFF / EXT · Option+Click flip</text>
+  </g>
+
+  <!-- Column 3: Network targets -->
+  <g>
+    <rect x="814" y="168" width="368" height="102" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="828" y="190" font-size="13.5" font-weight="700" fill="#0f172a">Office proxy 192.0.2.10:1080</text>
+    <text x="828" y="210" font-size="11.5" fill="#475569">HTTP CONNECT tunnel only —</text>
+    <text x="828" y="228" font-size="11.5" fill="#475569">socks5h on this port refuses (curl 97)</text>
+    <rect x="828" y="240" width="340" height="20" rx="10" fill="#16a34a"/>
+    <text x="998" y="254" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">egress → 198.51.100.10 (office IP)</text>
+
+    <rect x="814" y="286" width="368" height="86" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="828" y="308" font-size="13.5" font-weight="700" fill="#0f172a">Example intranet — always direct</text>
+    <text x="828" y="328" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">jenkins.example.com · git.example.com</text>
+    <text x="828" y="346" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">git.example.org · code.example.org</text>
+    <text x="828" y="364" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">source.example.org · 192.0.2.20</text>
+
+    <rect x="814" y="388" width="368" height="88" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="828" y="410" font-size="13.5" font-weight="700" fill="#0f172a">office LAN — USB 10/100 LAN (en12)</text>
+    <text x="828" y="430" font-size="11.5" fill="#475569">physical path to 192.0.2.10; also direct line</text>
+    <rect x="828" y="444" width="340" height="20" rx="10" fill="#d97706"/>
+    <text x="998" y="458" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle">direct egress → 203.0.113.10 (local)</text>
+  </g>
+
+  <!-- Column 4: Other networks & Google APIs -->
+  <g>
+    <rect x="1234" y="168" width="268" height="102" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="1248" y="190" font-size="13.5" font-weight="700" fill="#0f172a">VPN</text>
+    <text x="1248" y="210" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">utun6 owns default route</text>
+    <text x="1248" y="228" font-size="11.5" fill="#475569">may block the office proxy — probe</text>
+    <text x="1248" y="246" font-size="11.5" fill="#475569">FAILS; office-proxy on refuses</text>
+
+    <rect x="1234" y="286" width="268" height="86" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="1248" y="308" font-size="13.5" font-weight="700" fill="#0f172a">Home / unknown LAN</text>
+    <text x="1248" y="328" font-size="11.5" fill="#475569">proxy unreachable, no tunnel,</text>
+    <text x="1248" y="346" font-size="11.5" fill="#b91c1c">egress = residential IP</text>
+    <text x="1248" y="364" font-size="11.5" fill="#475569">→ the leak watch.sh stops</text>
+
+    <rect x="1234" y="388" width="268" height="88" rx="8" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="1248" y="410" font-size="13.5" font-weight="700" fill="#0f172a">Google APIs</text>
+    <text x="1248" y="430" font-size="11.5" fill="#475569">aicode / oauth2 /</text>
+    <text x="1248" y="448" font-size="11.5" fill="#475569">generativelanguage</text>
+    <text x="1248" y="466" font-size="11.5" fill="#475569">(target AI traffic)</text>
+  </g>
+
+  <!-- Runtime behavior callout inside Band 1 (lower right) -->
+  <rect x="814" y="492" width="688" height="110" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="828" y="514" font-size="12.5" font-weight="700" fill="#0f172a">System Proxy Runtime Notes (OfficeProxyBar + office-proxy.sh)</text>
+  <text x="828" y="534" font-size="11.5" fill="#1e3a8a">• Gemini.app follows system proxy: ON → 198.51.100.10 (office); OFF → direct 203.0.113.10</text>
+  <text x="828" y="553" font-size="11.5" fill="#b45309">• Stale-ON alert: while ON, probes 192.0.2.10:1080 every 30s → turns orange "ON!" if down</text>
+  <text x="828" y="572" font-size="11.5" fill="#334155">• Multi-NIC cleanup: OFF clears active service + any orphaned 192.0.2.10 on other NICs</text>
+  <text x="828" y="591" font-size="11.5" fill="#5b21b6">• Shared config: office-proxy.conf (root copy in /usr/local/libexec/ when passwordless is ON)</text>
+
+  <!-- Arrows Band 1 -->
+  <line x1="286" y1="216" x2="340" y2="216" stroke="#16a34a" stroke-width="2.2" marker-end="url(#aG)"/>
+  <line x1="286" y1="402" x2="340" y2="386" stroke="#2563eb" stroke-width="2.2" marker-end="url(#aB)"/>
+
+  <!-- OfficeProxyBar drives office-proxy.sh -->
+  <line x1="548" y1="476" x2="548" y2="448" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#aP)"/>
+  <text x="558" y="466" font-size="11" font-weight="700" fill="#7c3aed">drives on | off | auto</text>
+
+  <!-- agy() wrapper -> Office proxy & intranet -->
+  <path d="M 752 206 L 810 206" stroke="#16a34a" stroke-width="2.2" fill="none" marker-end="url(#aG)"/>
+  <text x="760" y="198" font-size="11" font-weight="700" fill="#16a34a">ON</text>
+  <path d="M 752 260 L 792 260 L 792 326 L 810 326" stroke="#16a34a" stroke-width="1.9" stroke-dasharray="5 4" fill="none" marker-end="url(#aG)"/>
+  <text x="756" y="253" font-size="10.5" fill="#16a34a">bypass</text>
+
+  <!-- office-proxy.sh -> Office proxy -->
+  <path d="M 752 378 L 778 378 L 778 236 L 810 236" stroke="#2563eb" stroke-width="2.2" fill="none" marker-end="url(#aB)"/>
+  <text x="756" y="370" font-size="11" font-weight="700" fill="#2563eb">ON</text>
+
+  <!-- Office proxy -> Google APIs -->
+  <path d="M 1182 250 L 1208 250 L 1208 432 L 1230 432" stroke="#64748b" stroke-width="2" fill="none" marker-end="url(#aK)"/>
+  <text x="1185" y="242" font-size="10" fill="#64748b">CONNECT</text>
+
+  <!-- Direct fallback path (routed cleanly below OfficeProxyBar.app) -->
+  <path d="M 286 432 L 314 432 L 314 618 L 792 618 L 792 436 L 810 436" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#aK)"/>
+  <text x="330" y="633" font-size="11" fill="#64748b">OFF / off-office fallback → direct egress via office LAN (203.0.113.10) or active WAN</text>
+
+  <!-- Dashed read-only observation line from OfficeProxyBar down into Band 2 -->
+  <path d="M 412 602 L 412 654" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="5 4" fill="none" marker-end="url(#aP)"/>
+  <text x="420" y="651" font-size="10.5" font-weight="700" fill="#7c3aed">read-only kill-switch status</text>
+
+  <!-- ================= BAND 2: FREEZE PLANE ================= -->
+  <rect x="30" y="660" width="1500" height="320" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="688" font-size="15" font-weight="700" fill="#0f172a">FREEZE PLANE — watch.sh, every 2 s (launchd: com.example.agy-killswitch) → when is agy suspended?</text>
+
+  <g font-size="11.5">
+    <rect x="56" y="710" width="106" height="56" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="109" y="734" text-anchor="middle" font-weight="700" fill="#7f1d1d">tick</text>
+    <text x="109" y="752" text-anchor="middle" fill="#7f1d1d">2 s</text>
+
+    <rect x="192" y="710" width="210" height="56" rx="8" fill="#fef9c3" stroke="#d97706" stroke-width="1.3"/>
+    <text x="297" y="732" text-anchor="middle" font-weight="700" fill="#78350f">tunnel up?</text>
+    <text x="297" y="750" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#78350f">route default via utun</text>
+
+    <rect x="432" y="710" width="246" height="56" rx="8" fill="#fef9c3" stroke="#d97706" stroke-width="1.3"/>
+    <text x="555" y="732" text-anchor="middle" font-weight="700" fill="#78350f">proxy: entry alive?</text>
+    <text x="555" y="750" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#78350f">nc probe · cache 15 s</text>
+
+    <rect x="708" y="710" width="286" height="56" rx="8" fill="#fef9c3" stroke="#d97706" stroke-width="1.3"/>
+    <text x="851" y="732" text-anchor="middle" font-weight="700" fill="#78350f">egress ∈ whitelist?</text>
+    <text x="851" y="750" text-anchor="middle" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#78350f">--noproxy IP · cache 60 s</text>
+
+    <rect x="1024" y="710" width="196" height="56" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.3"/>
+    <text x="1122" y="732" text-anchor="middle" font-weight="700" fill="#7f1d1d">UNSAFE</text>
+    <text x="1122" y="750" text-anchor="middle" fill="#7f1d1d">probe fail = fail-closed</text>
+
+    <line x1="162" y1="738" x2="188" y2="738" stroke="#dc2626" stroke-width="2" marker-end="url(#aR)"/>
+    <line x1="402" y1="738" x2="428" y2="738" stroke="#d97706" stroke-width="2" marker-end="url(#aA)"/><text x="405" y="730" font-size="10.5" fill="#d97706">no</text>
+    <line x1="678" y1="738" x2="704" y2="738" stroke="#d97706" stroke-width="2" marker-end="url(#aA)"/><text x="681" y="730" font-size="10.5" fill="#d97706">no</text>
+    <line x1="994" y1="738" x2="1020" y2="738" stroke="#d97706" stroke-width="2" marker-end="url(#aA)"/><text x="997" y="730" font-size="10.5" fill="#d97706">no</text>
+
+    <path d="M 297 766 L 297 808" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#aG)"/><text x="304" y="788" font-size="10.5" fill="#16a34a">yes</text>
+    <path d="M 555 766 L 555 808" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#aG)"/><text x="562" y="788" font-size="10.5" fill="#16a34a">yes</text>
+    <path d="M 851 766 L 851 808" stroke="#16a34a" stroke-width="2" fill="none" marker-end="url(#aG)"/><text x="858" y="788" font-size="10.5" fill="#16a34a">match</text>
+    <line x1="1122" y1="766" x2="1122" y2="808" stroke="#dc2626" stroke-width="2" marker-end="url(#aR)"/>
+
+    <rect x="176" y="812" width="744" height="78" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="192" y="836" font-size="13.5" font-weight="700" fill="#14532d">RESUME (state=0) — kill -SIGCONT to EVERY current agy/Antigravity pid each tick</text>
+    <text x="192" y="856" font-size="11.5" fill="#334155">any one of: tunnel up · proxy TCP alive · egress IP/CIDR/ASN on ~/.agy-killswitch/safe-networks.txt</text>
+    <text x="192" y="874" font-size="11.5" fill="#b45309">side effect: also revives sessions you manually Ctrl+Z'ed (no distinction made)</text>
+
+    <rect x="944" y="812" width="316" height="78" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="960" y="836" font-size="13.5" font-weight="700" fill="#7f1d1d">FREEZE (state=1)</text>
+    <text x="960" y="856" font-size="11.5" fill="#7f1d1d">kill -SIGSTOP all pids → STAT T</text>
+    <text x="960" y="874" font-size="11.5" fill="#7f1d1d">state kept · notify + 10-min reminder</text>
+
+    <!-- Read-only observer card -->
+    <rect x="1282" y="710" width="224" height="180" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4"/>
+    <text x="1296" y="734" font-size="12.5" font-weight="700" fill="#4c1d95">OfficeProxyBar Observer</text>
+    <text x="1296" y="756" font-size="11" fill="#5b21b6">Read-only dropdown view:</text>
+    <text x="1296" y="776" font-size="11" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• pgrep watch.sh (PID)</text>
+    <text x="1296" y="795" font-size="11" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• ~/.agy-killswitch/state</text>
+    <text x="1296" y="814" font-size="11" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">• tail agy-killswitch.log</text>
+    <text x="1296" y="838" font-size="11" fill="#14532d">🟢 state=0 → 出口安全</text>
+    <text x="1296" y="856" font-size="11" fill="#7f1d1d">🔴 state=1 → 已冻结</text>
+    <text x="1296" y="874" font-size="11" fill="#64748b">⚪ no pid → 未运行</text>
+
+    <text x="56" y="936" font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">freeze scope: agy_pids() = pgrep -x agy  +  pgrep -f '/Applications/Antigravity.app/Contents'</text>
+    <text x="56" y="956" font-size="11.5" font-weight="700" fill="#b91c1c">Gemini.app is NOT in this scope — it is never SIGSTOPped by watch.sh (open gap)</text>
+  </g>
+
+  <!-- ================= BAND 3: SCENARIOS ================= -->
+  <rect x="30" y="998" width="1500" height="278" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="52" y="1026" font-size="15" font-weight="700" fill="#0f172a">SCENARIOS</text>
+  <g font-size="12">
+    <rect x="52" y="1040" width="1456" height="30" rx="4" fill="#1e293b"/>
+    <text x="66"   y="1060" font-weight="700" fill="#fff">Network</text>
+    <text x="276"  y="1060" font-weight="700" fill="#fff">agy (CLI) traffic</text>
+    <text x="606"  y="1060" font-weight="700" fill="#fff">Gemini.app traffic</text>
+    <text x="936"  y="1060" font-weight="700" fill="#fff">OfficeProxyBar (top-right)</text>
+    <text x="1236" y="1060" font-weight="700" fill="#fff">kill-switch verdict</text>
+
+    <rect x="52" y="1072" width="1456" height="46" fill="#f0fdf4"/>
+    <text x="66"   y="1091" font-weight="700" fill="#14532d">Office (office network)</text>
+    <text x="66"   y="1108" fill="#475569">proxy TCP-reachable</text>
+    <text x="276"  y="1091" fill="#14532d">via proxy → 198.51.100.10</text>
+    <text x="276"  y="1108" fill="#475569">intranet (NO_PROXY) direct</text>
+    <text x="606"  y="1091" fill="#14532d">ON → 198.51.100.10 (office)</text>
+    <text x="606"  y="1108" fill="#b45309">OFF → direct 203.0.113.10</text>
+    <text x="936"  y="1091" font-weight="700" fill="#16a34a">Green ON (or Gray OFF)</text>
+    <text x="936"  y="1108" fill="#475569">toggle via switch / Option+Click</text>
+    <text x="1236" y="1091" font-weight="700" fill="#14532d">SAFE — proxy: hits</text>
+    <text x="1236" y="1108" fill="#475569">agy runs, never frozen</text>
+
+    <rect x="52" y="1120" width="1456" height="46" fill="#ffffff"/>
+    <text x="66"   y="1139" font-weight="700" fill="#0f172a">VPN up</text>
+    <text x="66"   y="1156" fill="#475569">utun6 owns default route</text>
+    <text x="276"  y="1139" fill="#334155">probe fails → no env proxy</text>
+    <text x="276"  y="1156" fill="#475569">traffic goes through VPN</text>
+    <text x="606"  y="1139" fill="#334155">follows VPN / system settings</text>
+    <text x="606"  y="1156" fill="#475569">click OFF if office proxy stuck</text>
+    <text x="936"  y="1139" fill="#b45309">Orange ON! if left ON; else OFF</text>
+    <text x="936"  y="1156" fill="#475569">OFF cleans orphaned NIC proxies</text>
+    <text x="1236" y="1139" font-weight="700" fill="#14532d">SAFE — tunnel_up</text>
+    <text x="1236" y="1156" fill="#475569">short-circuits checks</text>
+
+    <rect x="52" y="1168" width="1456" height="46" fill="#fef2f2"/>
+    <text x="66"   y="1187" font-weight="700" fill="#7f1d1d">Home / unknown</text>
+    <text x="66"   y="1204" fill="#475569">no tunnel, no proxy</text>
+    <text x="276"  y="1187" fill="#7f1d1d">would go direct (home IP) —</text>
+    <text x="276"  y="1204" fill="#7f1d1d">SIGSTOP within 2 s, zero leak</text>
+    <text x="606"  y="1187" font-weight="700" fill="#b91c1c">DIRECT — leaks home IP</text>
+    <text x="606"  y="1204" fill="#475569">(not watched, not frozen)</text>
+    <text x="936"  y="1187" font-weight="700" fill="#b45309">Orange ON! if left ON</text>
+    <text x="936"  y="1204" fill="#475569">run Auto or OFF; shows ❄ frozen</text>
+    <text x="1236" y="1187" font-weight="700" fill="#7f1d1d">UNSAFE → FREEZE</text>
+    <text x="1236" y="1204" fill="#475569">auto-resumes on SAFE</text>
+
+    <rect x="52" y="1216" width="1456" height="42" fill="#ffffff"/>
+    <text x="66"   y="1241" font-weight="700" fill="#0f172a">Whitelisted network</text>
+    <text x="276"  y="1241" fill="#334155">direct (fixed datacenter NAT IP)</text>
+    <text x="606"  y="1241" fill="#334155">direct</text>
+    <text x="936"  y="1241" fill="#334155">Gray OFF (direct)</text>
+    <text x="1236" y="1241" font-weight="700" fill="#14532d">SAFE — whitelist match</text>
+  </g>
+
+  <!-- ================= BAND 4: GAPS & CONTROL SURFACES ================= -->
+  <rect x="30" y="1294" width="714" height="296" rx="10" fill="#fffbeb" stroke="#d97706"/>
+  <text x="52" y="1322" font-size="14" font-weight="700" fill="#78350f">Known gaps &amp; operational caveats</text>
+  <g font-size="12" fill="#334155">
+    <text x="52" y="1348">1. Gemini.app outside freeze scope — add</text>
+    <text x="70" y="1366" font-family="ui-monospace,'SF Mono',Menlo,monospace">pgrep -f '/Applications/Gemini.app/Contents'</text>
+    <text x="70" y="1384">to agy_pids() in watch.sh if Gemini must freeze too.</text>
+
+    <text x="52" y="1410">2. Bypassing the zsh function (~/.local/bin/agy directly or GUI)</text>
+    <text x="70" y="1428">skips env-proxy while kill-switch sees proxy: reachable = SAFE</text>
+    <text x="70" y="1446">→ keep system proxy ON or always invoke via agy() wrapper.</text>
+
+    <text x="52" y="1472">3. System proxy ON is global (Chrome/Safari/curl share it; intranet</text>
+    <text x="70" y="1490">hosts stay direct via the 10-entry bypass list).</text>
+
+    <text x="52" y="1516">4. Use http:// for Go — ALL_PROXY=socks5h breaks Go http.Transport</text>
+    <text x="70" y="1534">and 192.0.2.10:1080 speaks HTTP CONNECT only.</text>
+
+    <text x="52" y="1560">5. Editing office-proxy.sh / .conf requires syncing /usr/local/libexec/</text>
+    <text x="70" y="1578">(OfficeProxyBar detects drift and offers one-click re-sync in menu).</text>
+  </g>
+
+  <rect x="762" y="1294" width="768" height="296" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+  <text x="784" y="1322" font-size="14" font-weight="700" fill="#0f172a">Control surfaces (files, LaunchAgents, sudoers &amp; state)</text>
+  <g font-size="11.5" font-family="ui-monospace,'SF Mono',Menlo,monospace" fill="#334155">
+    <text x="784" y="1346">~/.zshrc                                    agy() + HTTP_PROXY env</text>
+    <text x="784" y="1364">…/agy-killswitch/watch.sh                   2s tick · SIGSTOP/CONT</text>
+    <text x="784" y="1382">…/agy-killswitch/egress-check.sh            whitelist + proxy: probe</text>
+    <text x="784" y="1400">…/agy-killswitch/office-proxy.{sh,conf}     switch + proxy endpoint</text>
+    <text x="784" y="1418">…/agy-killswitch/office-proxy-bypass.txt    shared direct-access list</text>
+    <text x="784" y="1436">…/agy-killswitch/menubar/OfficeProxyBar.swift · OfficeProxyBar.app</text>
+    <text x="784" y="1454">…/menubar/build.sh · install-agent.sh       build &amp; LaunchAgent setup</text>
+    <text x="784" y="1472">…/menubar/install-passwordless.sh           root helpers + sudoers</text>
+    <text x="784" y="1490">/usr/local/libexec/office-proxy.{sh,conf} + office-proxy-bypass.txt</text>
+    <text x="784" y="1508">/etc/sudoers.d/office-proxy                 scoped NOPASSWD (0440)</text>
+    <text x="784" y="1526">~/Library/LaunchAgents/com.example.agy-killswitch.plist</text>
+    <text x="784" y="1544">~/Library/LaunchAgents/com.example.office-proxy-bar.plist</text>
+    <text x="784" y="1562">~/.agy-killswitch/{state,safe-networks.txt,proxy-cache,egress-cache}</text>
+    <text x="784" y="1580">~/Library/Logs/{agy-killswitch.log,office-proxy-bar.log}</text>
+  </g>
+</svg>
